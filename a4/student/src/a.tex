@@ -1,0 +1,124 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{mathrsfs}
+\usepackage{amssymb}
+\usepackage{amsmath} % needed for \text and proper math handling
+
+\title{C\cup\{\infty\} \cong CP1}
+\author{srz }
+\date{November 2025}
+
+\begin{document}
+
+\section{proof}
+Define $f: \mathbb{C} \cup \{\infty\} \to \mathbb{CP}^1$ by
+\[
+f(z) = 
+\begin{cases}
+[z, 1], & z \in \mathbb{C}, \\
+[1, 0], & z = \infty.
+\end{cases}
+\]
+If $f(x) = f(y)$, then either:
+\begin{enumerate}
+
+\item $[x,1] = [y,1]$, which implies $x = y$ (since scalar multiples in $\mathbb{C}^2 \setminus \{0\}$ must satisfy $x = \lambda y$ and $1 = \lambda \cdot 1$, so $\lambda = 1$), or
+ \item $f(x) = f(y) = [1,0]$, which implies $x = y = \infty$.
+Thus, $f$ is injective. Surjectivity follows because every point in $\mathbb{CP}^1$ is either $[z,1]$ for some $z \in \mathbb{C}$ or $[1,0]$. Hence, $f$ is bijective.
+\end{enumerate}
+
+
+\textbf{2.continuous}
+
+\textbf{method 1 by definition}
+\begin{figure}[htbp] % h=here, t=top, b=bottom, p=page
+  \centering
+  \includegraphics[width=0.6\textwidth]{1} % 图片文件名（不需要扩展名）
+  \caption{picture}
+  \label{fig:example}
+\end{figure}
+$\pi : \mathbb{C}^2\setminus\{0\} \rightarrow  \mathbb{C}^2$ quotient map 
+
+we only need to prove topological basis preimage is open set 
+
+for the $B(x,r)$ is the basis of $\mathbb{C}^2$, $B^*(x,r):= \pi(B(x,r))$, $\pi^{-1}(B^*(x,r))$  can viewed as the union of interior of two cones and each vertex is zero point in $\mathbb{C}^2$ 
+
+because $CP1$ can viewed as $\mathbb{C}\setminus\{0\}$ action on $\mathbb{C}^2$ so the quotient map is open map 
+
+so $B^*(x,r)$ is open 
+
+any $O \in \mathscr{O}(X)$, $\pi^{-1}(O)$ is open set is the union of $B(x,r)$
+
+$O=\pi(\pi^{-1}(O))$ is the union of $B^*(x,r)$
+
+so $B^*(x,r)$ is the topological basis of $CP1$  
+
+case 1 $[x,1]$: $B^*(x,r)$ is the open set contains $[x,1]$
+
+$f^{-1}(B^*(x,r)) \cong \{z=1\}\cap\{\pi^{-1}(B^*(x,r))\} $ so it's open 
+
+case 2 $[1,0]$: $B^*((1,0),r)$ is a neighborhood contain $[1,0]$
+
+we consider the complement of it's homeomorphism to a closed disk of radius $\left(\frac{\sqrt{1-r^2}}{r}\right)$ is closed and bounded 
+
+so its complement is compact 
+
+so it's open in $\mathbb{C}\cup\{\infty\}$
+
+\textbf{method 2 gluing lemma }
+
+$\mathbb{C}\cup\{\infty\}=(\mathbb{C}\setminus\{0\}\cup\{\infty\})\cup(\mathbb{C})$
+
+$h : (\mathbb{C}\setminus\{0\}\cup\{\infty\})\rightarrow  \mathbb{C}^2 \rightarrow  \mathbb{C}^2\setminus\{0\}/\sim$
+
+    $x    \rightarrow            (1,1/x)    \rightarrow   [1,1/x]=[x,1]$
+
+    $\infty       \rightarrow    (1,0)     \rightarrow    [1,0]$
+
+$g :\mathbb{C} \rightarrow \mathbb{C}^2    \rightarrow    \mathbb{C}^2\setminus\{0\}/\sim$
+
+      $x \rightarrow               (x,1) \rightarrow     [x,1]$
+
+$f_1 : (\mathbb{C}\setminus\{0\}\cup\{\infty\})\rightarrow  \mathbb{C}^2$
+
+   $x    \rightarrow           (1,1/x)$
+
+$f_2 :\mathbb{C} \rightarrow \mathbb{C}^2    \rightarrow \mathbb{C}^2 $
+
+   $x     \rightarrow          (x,1)$
+
+$h=\pi \circ f_1$
+
+$\pi$ is continuous and $f_1$ is continuous 
+
+since $x \rightarrow 1$ is continuous and $x \rightarrow  1/x$ is continuous ($x \neq 0$)
+
+$x=\infty$: any $f_1^{-1}( B((1,0),r) )=\mathbb{C}\setminus D(0,\frac{1}{r})$ is open 
+
+so $h$ is continuous 
+
+$g=\pi \circ f_2 $
+
+$\pi$ and $f_2$ is continuous so $g$ is continuous 
+
+$h$ and $g$ are same in the intersection and both $\mathbb{C}$ and $\mathbb{C} \cup\{\infty\}\setminus\{0\}$ is open 
+
+$h$ and $g$ are continuous so $f$ is continuous  by gluing lemma 
+
+\textbf{method 3 }
+
+$S^2 \rightarrow \mathbb{C}\cup\{\infty\}$ by stereographic projection and let north pole map to $\{\infty\}$
+
+we only need to check the open disk contains north pole the preimage is $\mathbb{C}\setminus\{\text{closed disk}\}$ it's open 
+
+$S^2$ is compact $\mathbb{C}\cup\{\infty\}$ is hausdorff the continuous bijective map is homeomorphism
+
+in this way we can know why we are define the open set is that in order to let it homeomorphism to $S^2$ so that making it be compact
+
+$\phi: S^2 \rightarrow CP1$ 
+
+$S^2$ by stereographic projection to $\mathbb{C}$, $\mathbb{C}$ embed to $\mathbb{C}^2$ by $x \rightarrow (x,1)$ then map to $CP1$ by $(x,1) \rightarrow [x,1]$ and the north pole map to $(1,0)$ then map to $[1,0]$
+
+from previous proof first stereographic projection is continuous and quotient map is continuous so the composition is also continuous 
+
+\end{document}
